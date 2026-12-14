@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>آزمون جامع فارسی چهارم | آموزگار: سمانه مرادنژاد</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --bg: #fff7ec;
+    --ink: #2b2d42;
+    --primary: #ff6b6b;
+    --secondary: #4ecdc4;
+    --accent: #ffe66d;
+    --purple: #9b5de5;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: radial-gradient(circle at top right, #fff3d6, #ffe8f0 50%, #e6f7ff);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 12px;
+    overflow-x: hidden;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+    border: 3px solid #fff;
+  }
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .teacher-banner {
+    text-align: center;
+    background: linear-gradient(135deg, #fff0f5, #e0f7fa, #fff8e1);
+    border-radius: 20px;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 2px dashed #ff9aa2;
+  }
+  .teacher-name {
+    font-family: 'Noto Nastaliq Urdu', 'Lalezar', cursive;
+    font-size: clamp(22px, 5vw, 34px);
+    background: linear-gradient(90deg, #ff4b4b, #ff8c00, #2ecc71, #3498db, #9b59b6, #ff4b4b);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    line-height: 1.8;
+    animation: rainbowMove 6s linear infinite;
+  }
+  @keyframes rainbowMove { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  .teacher-label { font-size: 13px; color: #777; margin-bottom: 2px; }
+
+  h1.title {
+    font-family: 'Lalezar', cursive;
+    text-align: center;
+    font-size: clamp(24px, 6vw, 38px);
+    color: #5a189a;
+    margin-bottom: 8px;
+  }
+  .subtitle { text-align: center; color: #666; margin-bottom: 20px; font-size: 14px; line-height: 1.8; }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 18px;
+    border-radius: 16px;
+    border: 3px solid #ffd166;
+    background: #fffdf7;
+    outline: none;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: 0.2s;
+  }
+  input[type="text"]:focus { border-color: #ff6b6b; box-shadow: 0 0 0 4px rgba(255,107,107,0.2); }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 19px;
+    border: none;
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b6b, #ee5253);
+    box-shadow: 0 6px 0 #b33939;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b33939; }
+  .btn.blue { background: linear-gradient(135deg, #4ecdc4, #2b8a8a); box-shadow: 0 6px 0 #1e6464; }
+  .btn.green { background: linear-gradient(135deg, #2ecc71, #27ae60); box-shadow: 0 6px 0 #1e8449; }
+  .btn.purple { background: linear-gradient(135deg, #9b5de5, #6c3bb8); box-shadow: 0 6px 0 #4a2580; }
+  .btn:disabled { opacity: 0.5; pointer-events: none; }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .badge {
+    background: #f1f3f5;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #495057;
+  }
+  .badge.stage { background: #e0f7fa; color: #006064; }
+
+  .stage-title {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 900;
+    color: #3a0ca3;
+    margin-bottom: 4px;
+  }
+  .stage-desc { text-align: center; font-size: 13px; color: #666; margin-bottom: 16px; }
+
+  /* Matching */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .column { display: flex; flex-direction: column; gap: 8px; }
+  .match-card {
+    position: relative;
+    background: linear-gradient(135deg, #fffdf7, #fff5e6);
+    border: 3px solid #ffd166;
+    border-radius: 14px;
+    padding: 12px 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+    box-shadow: 0 4px 0 #e6b800;
+  }
+  .match-card:hover { transform: translateY(-2px); }
+  .match-card.selected {
+    border-color: #ff6b6b;
+    background: #fff0f0;
+    box-shadow: 0 0 0 4px rgba(255,107,107,0.3);
+    transform: scale(1.03);
+  }
+  .match-card.matched {
+    background: #d4edda !important;
+    border-color: #2ecc71 !important;
+    color: #155724;
+    box-shadow: 0 4px 0 #1e8449;
+  }
+  .match-card.wrong-locked {
+    background: #f8d7da !important;
+    border-color: #e74c3c !important;
+    color: #721c24;
+    box-shadow: 0 4px 0 #a93226;
+  }
+  .match-card.wrong-shake { animation: shake 0.4s; border-color: var(--red) !important; background: #ffe5e5 !important; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .light-indicator {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff4757;
+    box-shadow: 0 0 6px #ff4757;
+    transition: 0.3s;
+  }
+  .match-card.matched .light-indicator,
+  .match-card.wrong-locked .light-indicator {
+    background: #2f3542;
+    box-shadow: none;
+  }
+
+  /* Cubes */
+  .cube-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cube { perspective: 600px; height: 76px; cursor: pointer; }
+  .cube-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s;
+    transform-style: preserve-3d;
+  }
+  .cube.flipped .cube-inner { transform: rotateY(180deg); }
+  .cube-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+    text-align: center;
+    padding: 4px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+  .cube-front {
+    background: linear-gradient(135deg, #9b5de5, #f15bb5);
+    color: #fff;
+    font-size: 22px;
+  }
+  .cube-back {
+    background: #fff8e7;
+    border: 2px solid #f9c74f;
+    color: #333;
+    transform: rotateY(180deg);
+  }
+  .cube.matched .cube-back {
+    background: #d4edda;
+    border-color: #2ecc71;
+    color: #155724;
+  }
+  .cube.matched .cube-front { background: #2ecc71; }
+  .cube.wrong-cube .cube-back {
+    background: #f8d7da;
+    border-color: #e74c3c;
+    color: #721c24;
+  }
+  .cube.wrong-cube .cube-front { background: #e74c3c; }
+
+  /* Family */
+  .match-card.cyan { border-color: #4ecdc4; box-shadow: 0 4px 0 #2b8a8a; }
+  .match-card.cyan.selected { border-color: #9b5de5; background: #f3e8ff; box-shadow: 0 0 0 4px rgba(155,93,229,0.3); }
+
+  /* Baskets */
+  .baskets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .basket {
+    border-radius: 18px;
+    padding: 12px 6px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 13px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 75px;
+  }
+  .basket .basket-icon { font-size: 24px; }
+  .basket.khabari { background: linear-gradient(135deg, #4ea8de, #0077b6); }
+  .basket.porseshi { background: linear-gradient(135deg, #f9844a, #f3722c); }
+  .basket.taajobi { background: linear-gradient(135deg, #9b5de5, #7b2cbf); }
+  .basket:active { transform: scale(0.97); }
+
+  .sentences-pool { display: flex; flex-direction: column; gap: 8px; }
+  .sentence-item {
+    background: linear-gradient(135deg, #fffdf7, #fff0e0);
+    border: 3px solid #ffd166;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 0 #e6b800;
+  }
+  .sentence-item:hover { transform: translateY(-2px); }
+  .sentence-item.selected {
+    border-color: #ff6b6b;
+    background: #fff0f0;
+    box-shadow: 0 0 0 4px rgba(255,107,107,0.25);
+  }
+  .sentence-item.done {
+    background: #d4edda;
+    border-color: #2ecc71;
+    color: #155724;
+  }
+  .sentence-item.wrong-locked {
+    background: #f8d7da;
+    border-color: #e74c3c;
+    color: #721c24;
+  }
+  .sentence-item.wrong-flash { animation: shake 0.4s; background: #ffe5e5; border-color: var(--red); }
+
+  /* Scramble & MCQ */
+  .scramble-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 16px;
+    border: 3px dashed #9b5de5;
+    margin-bottom: 18px;
+  }
+  .word-pool, .word-target {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 50px;
+    padding: 8px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    align-items: center;
+  }
+  .word-target { background: #e0f7fa; border: 2px solid #4ecdc4; justify-content: flex-start; }
+  .word-chip {
+    background: linear-gradient(135deg, #ffe66d, #ffd166);
+    color: #333;
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #e6b800;
+    transition: 0.15s;
+    user-select: none;
+  }
+  .word-chip:active { transform: scale(0.95); }
+  .word-chip.placed { background: linear-gradient(135deg, #4ecdc4, #2b8a8a); color: #fff; box-shadow: 0 3px 0 #1e6464; }
+
+  .mcq-box { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+  .mcq-question { font-size: 17px; font-weight: 800; margin-bottom: 12px; color: #3a0ca3; }
+  .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mcq-opt {
+    background: #f8f9fa;
+    border: 2px solid #ced4da;
+    border-radius: 14px;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+  }
+  .mcq-opt:hover { border-color: #9b5de5; background: #f3e8ff; }
+  .mcq-opt.correct { background: #d4edda; border-color: #2ecc71; color: #155724; }
+  .mcq-opt.wrong { background: #f8d7da; border-color: #e74c3c; color: #721c24; }
+
+  /* Report */
+  .report-card {
+    background: #fffdf7;
+    border-radius: 24px;
+    padding: 22px;
+    border: 4px solid #ffd166;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  .report-header {
+    border-bottom: 2px dashed #ddd;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .bismillah {
+    font-family: 'Noto Nastaliq Urdu', cursive;
+    font-size: 20px;
+    color: #5a189a;
+    margin-bottom: 12px;
+  }
+  .report-student { font-size: 20px; font-weight: 900; color: #d63384; margin-bottom: 4px; }
+  .report-teacher { font-family: 'Noto Nastaliq Urdu', cursive; font-size: 18px; color: #d63384; margin-top: 4px; }
+  .report-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .report-table th, .report-table td { padding: 10px 8px; border-bottom: 1px solid #eee; text-align: center; font-size: 14px; }
+  .report-table th { background: linear-gradient(135deg, #e0f7fa, #fff3cd); color: #495057; font-weight: 800; }
+  .report-table td.stat-val { font-weight: 900; color: #2ecc71; font-size: 16px; }
+  .report-table td.stat-val.low { color: #e74c3c; }
+  .report-total { font-size: 22px; font-weight: 900; color: #3a0ca3; margin: 12px 0; }
+  .report-stars { font-size: 30px; letter-spacing: 6px; margin-bottom: 12px; }
+  .report-poem {
+    font-family: 'Noto Nastaliq Urdu', cursive;
+    font-size: 18px;
+    color: #b5179e;
+    line-height: 2.2;
+    margin: 12px 0;
+    background: linear-gradient(135deg, #fff0f5, #e0f7fa);
+    padding: 12px;
+    border-radius: 16px;
+    border: 2px dashed #ff9aa2;
+  }
+  .report-footer {
+    font-family: 'Noto Nastaliq Urdu', cursive;
+    font-size: 20px;
+    color: #2ecc71;
+    margin-top: 10px;
+  }
+  .report-actions { display: flex; gap: 10px; }
+
+  @media (max-width: 600px) {
+    .container { padding: 12px 10px; }
+    .mcq-options { grid-template-columns: 1fr; }
+    .baskets { grid-template-columns: 1fr; }
+    .basket { flex-direction: row; justify-content: flex-start; padding: 10px 14px; gap: 10px; }
+    .match-card { font-size: 14px; padding: 10px 6px; min-height: 48px; }
+    .cube { height: 68px; }
+    .cube-face { font-size: 11px; border-radius: 10px; }
+    .cube-front { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="teacher-banner">
+    <div class="teacher-label">طراح و آموزگار محترم:</div>
+    <div class="teacher-name">سرکار خانم سمانه مرادنژاد</div>
+  </div>
+
+  <!-- START -->
+  <div class="screen active" id="screen-start">
+    <h1 class="title">🌟 آزمون جامع فارسی چهارم دبستان 🌟</h1>
+    <p class="subtitle">درس‌های ۶ و ۷ (هم‌معنی، متضاد، هم‌خانواده، انواع جمله، جمله‌سازی و اجزای جمله) — از ۱۰۰ نمره</p>
+    <input type="text" id="studentNameInput" placeholder="نام و نام خانوادگی خود را بنویسید..." maxlength="40">
+    <button class="btn" onclick="startExam()">شروع آزمون 🚀</button>
+  </div>
+
+  <!-- MATCH -->
+  <div class="screen" id="screen-match">
+    <div class="top-bar">
+      <span class="badge" id="matchStudentBadge">👤 دانش‌آموز</span>
+      <span class="badge stage" id="matchStageBadge">مرحله ۱</span>
+    </div>
+    <div class="stage-title" id="matchTitle">مرحله ۱: هم‌معنی‌ها</div>
+    <div class="stage-desc" id="matchDesc">با کلیک روی یک کارت در ستون راست و سپس کارت مربوطه در ستون چپ، آن‌ها را به هم وصل کن. (امکان اصلاح پاسخ تا قبل از رفتن به مرحله بعد وجود دارد)</div>
+
+    <div class="match-grid">
+      <div class="column" id="colRight"></div>
+      <div class="column" id="colLeft"></div>
+    </div>
+    <button class="btn blue" onclick="finishMatchStage()">ثبت و مرحله بعد ←</button>
+  </div>
+
+  <!-- CUBES -->
+  <div class="screen" id="screen-cube">
+    <div class="top-bar">
+      <span class="badge" id="cubeStudentBadge">👤 دانش‌آموز</span>
+      <span class="badge stage">مرحله ۲: متضادها</span>
+    </div>
+    <div class="stage-title">🧩 پازل مکعب‌های جادویی متضادها</div>
+    <div class="stage-desc">روی هر مکعب بزن تا کلمه‌ی آن را ببینی، سپس کلمه‌ی مخالف آن را پیدا و مچ کن. (امکان اصلاح پاسخ تا قبل از رفتن به مرحله بعد وجود دارد)</div>
+
+    <div class="cube-grid" id="cubeGrid"></div>
+    <button class="btn blue" onclick="finishCubeStage()">ثبت و مرحله بعد ←</button>
+  </div>
+
+  <!-- BASKETS -->
+  <div class="screen" id="screen-baskets">
+    <div class="top-bar">
+      <span class="badge" id="basketStudentBadge">👤 دانش‌آموز</span>
+      <span class="badge stage">مرحله ۳: دنیای جمله‌ها</span>
+    </div>
+    <div class="stage-title">🧺 دنیای جمله‌ها</div>
+    <div class="stage-desc">ابتدا روی یک جمله کلیک کن، سپس روی سبد درست بزن. (امکان اصلاح پاسخ تا قبل از رفتن به مرحله بعد وجود دارد)</div>
+
+    <div class="baskets">
+      <div class="basket khabari" onclick="dropSentence('خبری')">
+        <span class="basket-icon">📘</span><span>جمله خبری</span>
+      </div>
+      <div class="basket porseshi" onclick="dropSentence('پرسشی')">
+        <span class="basket-icon">❓</span><span>جمله پرسشی</span>
+      </div>
+      <div class="basket taajobi" onclick="dropSentence('تعجبی')">
+        <span class="basket-icon">❗</span><span>جمله تعجبی</span>
+      </div>
+    </div>
+
+    <div class="sentences-pool" id="sentencesPool"></div>
+    <button class="btn blue" onclick="finishBasketStage()" style="margin-top:14px;">ثبت و مرحله بعد ←</button>
+  </div>
+
+  <!-- PARTS -->
+  <div class="screen" id="screen-parts">
+    <div class="top-bar">
+      <span class="badge" id="partsStudentBadge">👤 دانش‌آموز</span>
+      <span class="badge stage">مرحله ۴: اجزای جمله</span>
+    </div>
+    <div class="stage-title">🧱 دنیای اجزای جمله</div>
+    <div class="stage-desc">کلمات را به ترتیب درست بچین تا جمله‌ی زیبا ساخته شود.</div>
+
+    <div class="scramble-box" id="scrambleBox">
+      <div class="word-target" id="wordTarget"></div>
+      <div class="word-pool" id="wordPool"></div>
+      <button class="btn green" onclick="checkScramble()">ثبت جمله ✅</button>
+    </div>
+
+    <div class="mcq-box" id="mcqBox" style="display:none;">
+      <div class="mcq-question" id="mcqQuestion"></div>
+      <div class="mcq-options" id="mcqOptions"></div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="screen" id="screen-report">
+    <div class="report-card" id="reportCard">
+      <div class="report-header">
+        <div class="bismillah">به نام خداوند بخشنده‌ی مهربان</div>
+        <div class="report-student" id="reportName">نام و نام خانوادگی دانش‌آموز: ...................</div>
+        <div class="report-teacher">آموزگار: سمانه مرادنژاد</div>
+      </div>
+      <div class="report-total" id="reportTotalScore"></div>
+      <div class="report-stars" id="reportStars"></div>
+
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>شرح عملکرد</th>
+            <th>تعداد درست</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+
+      <div class="report-poem">
+        ای نام تو بهترین سرآغاز<br>
+        بی نام تو نامه کی کنم باز
+      </div>
+
+      <div class="report-footer">موفق باشی قهرمان! 🌟</div>
+    </div>
+    <div class="report-actions" style="margin-top:12px;">
+      <button class="btn purple" onclick="captureReport()">📸 ذخیره عکس کارنامه</button>
+      <button class="btn blue" onclick="location.reload()">🔄 آزمون دوباره</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= DATA (درس ۶ و ۷) ================= */
+const synonymPairs = [
+  { a: 'نقص', b: 'عیب' },
+  { a: 'استوار', b: 'پابرجا' },
+  { a: 'دیرین', b: 'قدیمی' },
+  { a: 'چست', b: 'چالاک' },
+  { a: 'تندر', b: 'رعد' },
+  { a: 'هین', b: 'بدان' },
+  { a: 'نشاط', b: 'شادی' },
+  { a: 'انبوه', b: 'فراوان' },
+  { a: 'لطیف', b: 'نرم' },
+  { a: 'خروشان', b: 'پرسروصدا' }
+];
+
+const antonymPairs = [
+  { a: 'آشتی', b: 'جنگ' },
+  { a: 'خاور', b: 'باختر' },
+  { a: 'شیرین', b: 'تلخ' },
+  { a: 'روشن', b: 'تیره' },
+  { a: 'طلوع', b: 'غروب' },
+  { a: 'آغاز', b: 'پایان' },
+  { a: 'همهمه', b: 'سکوت' },
+  { a: 'شادی', b: 'غم' },
+  { a: 'تشنه', b: 'سیراب' },
+  { a: 'قوی', b: 'ضعیف' }
+];
+
+const familyPairs = [
+  { a: 'تحقیر', b: 'حقارت' },
+  { a: 'ماهر', b: 'مهارت' },
+  { a: 'مشکل', b: 'اشکال' },
+  { a: 'رشید', b: 'رشادت' },
+  { a: 'مشتاق', b: 'اشتیاق' },
+  { a: 'حرکت', b: 'تحرک' },
+  { a: 'صبر', b: 'صبور' },
+  { a: 'جمعیت', b: 'جمع' },
+  { a: 'درس', b: 'مدرسه' },
+  { a: 'نقص', b: 'ناقص' }
+];
+
+const sentencesData = [
+  { text: 'آرش کمانگیر تیر خود را به سوی مرز ایران پرتاب کرد.', type: 'خبری' },
+  { text: 'دانش‌آموزان کلاس چهارم درس فارسی را با دقت خواندند.', type: 'خبری' },
+  { text: 'هواپیما در آسمان آبی شهر پرواز می‌کرد.', type: 'خبری' },
+  { text: 'آیا تو داستان آرش کمانگیر را خوانده‌ای؟', type: 'پرسشی' },
+  { text: 'چرا گل‌ها در فصل بهار زیباتر می‌شوند؟', type: 'پرسشی' },
+  { text: 'مهمان‌های شهر ما از کجا آمده‌اند؟', type: 'پرسشی' },
+  { text: 'چه هوای دل‌انگیزی امروز است!', type: 'تعجبی' },
+  { text: 'عجب تیرانداز ماهری بود آرش!', type: 'تعجبی' },
+  { text: 'چه منظره‌ی زیبایی از فراز کوه دیده می‌شود!', type: 'تعجبی' }
+];
+
+const scrambleSentences = [
+  { words: ['آرش کمانگیر', 'تیر خود را', 'به سوی مرز', 'پرتاب کرد'], full: 'آرش کمانگیر تیر خود را به سوی مرز پرتاب کرد.' },
+  { words: ['هواپیمای سفید', 'در آسمان آبی', 'شهر', 'پرواز کرد'], full: 'هواپیمای سفید در آسمان آبی شهر پرواز کرد.' },
+  { words: ['دانش‌آموزان', 'کلاس چهارم', 'درس فارسی را', 'با صدای بلند', 'خواندند'], full: 'دانش‌آموزان کلاس چهارم درس فارسی را با صدای بلند خواندند.' },
+  { words: ['صدای رعد و برق', 'در آسمان تاریک', 'پیچید'], full: 'صدای رعد و برق در آسمان تاریک پیچید.' }
+];
+
+const mcqData = [
+  { q: 'در جمله‌ی «آرش کمانگیر تیر خود را پرتاب کرد.» فعل کدام است؟', opts: ['آرش کمانگیر', 'تیر خود را', 'پرتاب کرد', 'مرز'], correct: 'پرتاب کرد' },
+  { q: 'در جمله‌ی «هواپیمای سفید در آسمان پرواز کرد.» فاعل کدام است؟', opts: ['در آسمان', 'پرواز کرد', 'هواپیمای سفید', 'شهر'], correct: 'هواپیمای سفید' },
+  { q: 'در جمله‌ی «دانش‌آموزان درس فارسی را خواندند.» فعل کدام است؟', opts: ['دانش‌آموزان', 'درس فارسی', 'خواندند', 'کلاس'], correct: 'خواندند' },
+  { q: 'در جمله‌ی «صدای رعد و برق در آسمان پیچید.» فاعل کدام است؟', opts: ['در آسمان', 'پیچید', 'صدای رعد و برق', 'تاریک'], correct: 'صدای رعد و برق' }
+];
+
+/* ================= STATE ================= */
+let studentName = '';
+let scores = {
+  synonyms: { correct: 0, total: 10, maxPoints: 20 },
+  antonyms: { correct: 0, total: 10, maxPoints: 20 },
+  family: { correct: 0, total: 10, maxPoints: 20 },
+  baskets: { correct: 0, total: 9, maxPoints: 18 },
+  scramble: { correct: 0, total: 4, maxPoints: 12 },
+  mcq: { correct: 0, total: 4, maxPoints: 10 }
+};
+let matchPhase = 'synonym';
+let selectedMatchCard = null;
+let selectedSentenceEl = null;
+let firstCube = null;
+let scrambleIndex = 0;
+let mcqIndex = 0;
+let placedWords = [];
+let currentScramble = null;
+
+/* ================= UTILS ================= */
+function toFa(n) { return Math.round(n).toString().replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+function toFaFloat(n) {
+  const str = (Math.round(n * 100) / 100).toString();
+  return str.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫');
+}
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+/* ================= START ================= */
+function startExam() {
+  const input = document.getElementById('studentNameInput');
+  studentName = input.value.trim();
+  if (!studentName) {
+    input.style.borderColor = '#e74c3c';
+    input.focus();
+    return;
+  }
+  document.getElementById('screen-start').classList.remove('active');
+  startMatchStage('synonym');
+}
+
+/* ================= MATCH ================= */
+function startMatchStage(phase) {
+  matchPhase = phase;
+  selectedMatchCard = null;
+  document.getElementById('screen-match').classList.add('active');
+
+  const pairs = phase === 'synonym' ? synonymPairs : familyPairs;
+  const titleEl = document.getElementById('matchTitle');
+  const descEl = document.getElementById('matchDesc');
+  const colRight = document.getElementById('colRight');
+  const colLeft = document.getElementById('colLeft');
+
+  if (phase === 'synonym') {
+    titleEl.textContent = 'مرحله ۱: کلمات هم‌معنی (مترادف) 🌸';
+    descEl.textContent = 'کلمه‌ی هم‌معنی را در ستون مقابل پیدا کن و به آن وصل کن. (امکان اصلاح پاسخ تا قبل از رفتن به مرحله بعد وجود دارد)';
+    document.getElementById('matchStageBadge').textContent = 'مرحله ۱';
+  } else {
+    titleEl.textContent = 'مرحله ۳: کلمات هم‌خانواده 🌿';
+    descEl.textContent = 'کلمه‌ی هم‌خانواده را در ستون مقابل پیدا کن و به آن وصل کن. (امکان اصلاح پاسخ تا قبل از رفتن به مرحله بعد وجود دارد)';
+    document.getElementById('matchStageBadge').textContent = 'مرحله ۳';
+  }
+
+  const leftItems = shuffle(pairs.map(p => p.b));
+  const rightItems = shuffle(pairs.map(p => p.a));
+
+  colRight.innerHTML = '';
+  colLeft.innerHTML = '';
+
+  rightItems.forEach(word => {
+    const card = document.createElement('div');
+    card.className = 'match-card ' + (phase === 'family' ? 'cyan' : '');
+    card.innerHTML = `<span class="light-indicator"></span><span>${word}</span>`;
+    card.dataset.word = word;
+    card.dataset.side = 'right';
+    card.dataset.pairId = pairs.findIndex(p => p.a === word);
+    card.onclick = () => selectMatchCard(card);
+    colRight.appendChild(card);
+  });
+
+  leftItems.forEach(word => {
+    const card = document.createElement('div');
+    card.className = 'match-card ' + (phase === 'family' ? 'cyan' : '');
+    card.innerHTML = `<span class="light-indicator"></span><span>${word}</span>`;
+    card.dataset.word = word;
+    card.dataset.side = 'left';
+    card.dataset.pairId = pairs.findIndex(p => p.b === word);
+    card.onclick = () => selectMatchCard(card);
+    colLeft.appendChild(card);
+  });
+}
+
+function selectMatchCard(card) {
+  // If already matched or wrong-locked, unlock for correction
+  if (card.classList.contains('matched') || card.classList.contains('wrong-locked')) {
+    const partnerWord = card.dataset.partner;
+    card.classList.remove('matched', 'wrong-locked', 'selected');
+    card.removeAttribute('data-partner');
+    if (partnerWord) {
+      document.querySelectorAll('.match-card').forEach(c => {
+        if (c.dataset.word === partnerWord && (c.classList.contains('matched') || c.classList.contains('wrong-locked'))) {
+          c.classList.remove('matched', 'wrong-locked', 'selected');
+          c.removeAttribute('data-partner');
+        }
+      });
+    }
+    return;
+  }
+
+  if (!selectedMatchCard) {
+    selectedMatchCard = card;
+    card.classList.add('selected');
+    return;
+  }
+
+  if (selectedMatchCard === card) {
+    card.classList.remove('selected');
+    selectedMatchCard = null;
+    return;
+  }
+
+  if (selectedMatchCard.dataset.side === card.dataset.side) {
+    selectedMatchCard.classList.remove('selected');
+    selectedMatchCard = card;
+    card.classList.add('selected');
+    return;
+  }
+
+  const isMatch = selectedMatchCard.dataset.pairId === card.dataset.pairId;
+
+  if (isMatch) {
+    selectedMatchCard.classList.remove('selected');
+    selectedMatchCard.classList.add('matched');
+    card.classList.add('matched');
+    selectedMatchCard.dataset.partner = card.dataset.word;
+    card.dataset.partner = selectedMatchCard.dataset.word;
+    selectedMatchCard = null;
+  } else {
+    selectedMatchCard.classList.remove('selected');
+    selectedMatchCard.classList.add('wrong-shake');
+    card.classList.add('wrong-shake');
+    const firstCard = selectedMatchCard;
+    const secondCard = card;
+    selectedMatchCard = null;
+    setTimeout(() => {
+      firstCard.classList.remove('wrong-shake');
+      secondCard.classList.remove('wrong-shake');
+      firstCard.classList.add('wrong-locked');
+      secondCard.classList.add('wrong-locked');
+      firstCard.dataset.partner = secondCard.dataset.word;
+      secondCard.dataset.partner = firstCard.dataset.word;
+    }, 400);
+  }
+}
+
+function finishMatchStage() {
+  // Count correct pairs: both matched and same pairId
+  let correctCount = 0;
+  const rightMatched = document.querySelectorAll('#colRight .match-card.matched');
+  rightMatched.forEach(card => {
+    const partnerWord = card.dataset.partner;
+    const partner = document.querySelector(`#colLeft .match-card[data-word="${partnerWord}"]`);
+    if (partner && partner.classList.contains('matched') && partner.dataset.pairId === card.dataset.pairId) {
+      correctCount++;
+    }
+  });
+
+  if (matchPhase === 'synonym') {
+    scores.synonyms.correct = Math.min(correctCount, 10);
+    document.getElementById('screen-match').classList.remove('active');
+    startCubeStage();
+  } else {
+    scores.family.correct = Math.min(correctCount, 10);
+    document.getElementById('screen-match').classList.remove('active');
+    startBasketStage();
+  }
+}
+
+/* ================= CUBES ================= */
+function startCubeStage() {
+  document.getElementById('screen-cube').classList.add('active');
+  const grid = document.getElementById('cubeGrid');
+  grid.innerHTML = '';
+  firstCube = null;
+
+  const allWords = [];
+  antonymPairs.forEach((p, idx) => {
+    allWords.push({ word: p.a, pairId: idx });
+    allWords.push({ word: p.b, pairId: idx });
+  });
+  const shuffled = shuffle(allWords);
+
+  shuffled.forEach(item => {
+    const cube = document.createElement('div');
+    cube.className = 'cube';
+    cube.dataset.pairId = item.pairId;
+    cube.dataset.word = item.word;
+    cube.innerHTML = `
+      <div class="cube-inner">
+        <div class="cube-face cube-front">؟</div>
+        <div class="cube-face cube-back">${item.word}</div>
+      </div>
+    `;
+    cube.onclick = () => handleCubeClick(cube);
+    grid.appendChild(cube);
+  });
+}
+
+function handleCubeClick(cube) {
+  // If matched or wrong, unlock for correction
+  if (cube.classList.contains('matched') || cube.classList.contains('wrong-cube')) {
+    const partnerWord = cube.dataset.partnerCube;
+    cube.classList.remove('matched', 'wrong-cube', 'flipped');
+    cube.removeAttribute('data-partnerCube');
+    if (partnerWord) {
+      document.querySelectorAll('#cubeGrid .cube').forEach(c => {
+        if (c.dataset.word === partnerWord && (c.classList.contains('matched') || c.classList.contains('wrong-cube'))) {
+          c.classList.remove('matched', 'wrong-cube', 'flipped');
+          c.removeAttribute('data-partnerCube');
+        }
+      });
+    }
+    return;
+  }
+
+  if (!firstCube) {
+    cube.classList.add('flipped');
+    firstCube = cube;
+    cube._flipTimer = setTimeout(() => {
+      if (!cube.classList.contains('matched') && !cube.classList.contains('wrong-cube')) {
+        cube.classList.remove('flipped');
+      }
+      if (firstCube === cube) firstCube = null;
+    }, 2000);
+    return;
+  }
+
+  if (firstCube === cube) return;
+
+  clearTimeout(firstCube._flipTimer);
+  cube.classList.add('flipped');
+  const secondCube = cube;
+  const first = firstCube;
+  firstCube = null;
+
+  const isMatch = first.dataset.pairId === secondCube.dataset.pairId;
+  if (isMatch) {
+    setTimeout(() => {
+      first.classList.add('matched');
+      secondCube.classList.add('matched');
+      first.dataset.partnerCube = secondCube.dataset.word;
+      secondCube.dataset.partnerCube = first.dataset.word;
+    }, 400);
+  } else {
+    setTimeout(() => {
+      first.classList.add('wrong-cube');
+      secondCube.classList.add('wrong-cube');
+      first.dataset.partnerCube = secondCube.dataset.word;
+      secondCube.dataset.partnerCube = first.dataset.word;
+    }, 400);
+  }
+}
+
+function finishCubeStage() {
+  // Count correct pairs
+  let matchedPairCount = 0;
+  document.querySelectorAll('#cubeGrid .cube.matched').forEach(cube => {
+    const partnerWord = cube.dataset.partnerCube;
+    if (partnerWord) {
+      const partner = document.querySelector(`#cubeGrid .cube[data-word="${partnerWord}"]`);
+      if (partner && partner.classList.contains('matched') && partner.dataset.pairId === cube.dataset.pairId) {
+        matchedPairCount++;
+      }
+    }
+  });
+  const correctPairs = Math.min(Math.floor(matchedPairCount / 2), 10);
+  scores.antonyms.correct = correctPairs * 2; // Each pair = 2 words
+  document.getElementById('screen-cube').classList.remove('active');
+  startMatchStage('family');
+}
+
+/* ================= BASKETS ================= */
+function startBasketStage() {
+  document.getElementById('screen-baskets').classList.add('active');
+  const pool = document.getElementById('sentencesPool');
+  pool.innerHTML = '';
+  selectedSentenceEl = null;
+  const shuffled = shuffle(sentencesData);
+  shuffled.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'sentence-item';
+    div.textContent = s.text;
+    div.dataset.type = s.type;
+    div.onclick = () => {
+      if (div.classList.contains('done') || div.classList.contains('wrong-locked')) {
+        div.classList.remove('done', 'wrong-locked', 'selected');
+        return;
+      }
+      document.querySelectorAll('.sentence-item').forEach(el => el.classList.remove('selected'));
+      div.classList.add('selected');
+      selectedSentenceEl = div;
+    };
+    pool.appendChild(div);
+  });
+}
+
+function dropSentence(basketType) {
+  if (!selectedSentenceEl) return;
+  const el = selectedSentenceEl;
+  const correctType = el.dataset.type;
+  if (basketType === correctType) {
+    el.classList.remove('selected');
+    el.classList.add('done');
+  } else {
+    el.classList.remove('selected');
+    el.classList.add('wrong-locked');
+  }
+  selectedSentenceEl = null;
+}
+
+function finishBasketStage() {
+  let correctCount = 0;
+  document.querySelectorAll('.sentence-item.done').forEach(() => correctCount++);
+  scores.baskets.correct = Math.min(correctCount, 9);
+  document.getElementById('screen-baskets').classList.remove('active');
+  startScrambleStage();
+}
+
+/* ================= SCRAMBLE & MCQ ================= */
+function startScrambleStage() {
+  document.getElementById('screen-parts').classList.add('active');
+  scrambleIndex = 0;
+  mcqIndex = 0;
+  document.getElementById('mcqBox').style.display = 'none';
+  document.getElementById('scrambleBox').style.display = 'block';
+  loadScramble();
+}
+
+function loadScramble() {
+  currentScramble = scrambleSentences[scrambleIndex];
+  placedWords = [];
+  const pool = document.getElementById('wordPool');
+  const target = document.getElementById('wordTarget');
+  target.innerHTML = '';
+  pool.innerHTML = '';
+
+  const shuffled = shuffle(currentScramble.words);
+  shuffled.forEach(word => {
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = word;
+    chip.onclick = () => {
+      if (chip.classList.contains('placed')) return;
+      chip.classList.add('placed');
+      placedWords.push({ word, el: chip });
+      const clone = document.createElement('div');
+      clone.className = 'word-chip placed';
+      clone.textContent = word;
+      clone.onclick = () => {
+        const idx = placedWords.findIndex(p => p.el === chip);
+        if (idx > -1) placedWords.splice(idx, 1);
+        chip.classList.remove('placed');
+        clone.remove();
+      };
+      target.appendChild(clone);
+    };
+    pool.appendChild(chip);
+  });
+}
+
+function checkScramble() {
+  if (placedWords.length !== currentScramble.words.length) return;
+  const userSentence = placedWords.map(p => p.word).join(' ');
+  const correctSentence = currentScramble.words.join(' ');
+  if (userSentence === correctSentence) {
+    scores.scramble.correct++;
+  }
+  scrambleIndex++;
+  if (scrambleIndex < scrambleSentences.length) {
+    loadScramble();
+  } else {
+    document.getElementById('scrambleBox').style.display = 'none';
+    document.getElementById('mcqBox').style.display = 'block';
+    loadMCQ();
+  }
+}
+
+function loadMCQ() {
+  if (mcqIndex >= mcqData.length) {
+    finishExam();
+    return;
+  }
+  const q = mcqData[mcqIndex];
+  document.getElementById('mcqQuestion').textContent = q.q;
+  const optsWrap = document.getElementById('mcqOptions');
+  optsWrap.innerHTML = '';
+  let answered = false;
+  shuffle(q.opts).forEach(opt => {
+    const btn = document.createElement('div');
+    btn.className = 'mcq-opt';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (answered) return;
+      answered = true;
+      if (opt === q.correct) {
+        btn.classList.add('correct');
+        scores.mcq.correct++;
+      } else {
+        btn.classList.add('wrong');
+        [...optsWrap.children].forEach(o => { if (o.textContent === q.correct) o.classList.add('correct'); });
+      }
+      setTimeout(() => {
+        mcqIndex++;
+        loadMCQ();
+      }, 1000);
+    };
+    optsWrap.appendChild(btn);
+  });
+}
+
+/* ================= FINISH ================= */
+function finishExam() {
+  document.getElementById('screen-parts').classList.remove('active');
+  document.getElementById('screen-report').classList.add('active');
+
+  // Safety clamp
+  Object.keys(scores).forEach(k => {
+    scores[k].correct = Math.max(0, Math.min(scores[k].correct, scores[k].total));
+  });
+
+  const totalPoints = Object.values(scores).reduce((s, o) => s + (o.correct / o.total) * o.maxPoints, 0);
+  const finalPoints = Math.min(100, Math.max(0, totalPoints));
+  const pct = finalPoints / 100;
+
+  document.getElementById('reportName').textContent = 'نام و نام خانوادگی دانش‌آموز: ' + studentName;
+  document.getElementById('reportTotalScore').textContent = `امتیاز کل: ${toFaFloat(finalPoints)} از ۱۰۰`;
+
+  const starCount = Math.max(1, Math.round(pct * 5));
+  document.getElementById('reportStars').textContent = '⭐'.repeat(starCount) + '☆'.repeat(5 - starCount);
+
+  const rows = [
+    ['تعداد کلمات مترادف درست پاسخ داده شده', scores.synonyms.correct, 10],
+    ['تعداد کلمات متضاد درست پاسخ داده شده', scores.antonyms.correct, 10],
+    ['تعداد کلمات هم‌خانواده درست پاسخ داده شده', scores.family.correct, 10],
+    ['تعداد انواع جمله‌های درست تشخیص داده شده', scores.baskets.correct, 9],
+    ['تعداد جمله‌سازی‌های درست', scores.scramble.correct, 4],
+    ['تعداد سوالات درست درباره فعل و فاعل', scores.mcq.correct, 4]
+  ];
+
+  const tbody = document.getElementById('reportTableBody');
+  tbody.innerHTML = '';
+  rows.forEach(([label, correct, total]) => {
+    const tr = document.createElement('tr');
+    const lowClass = correct < total * 0.5 ? 'low' : '';
+    tr.innerHTML = `
+      <td style="text-align:right; font-weight:700;">${label}:</td>
+      <td class="stat-val ${lowClass}">${toFa(correct)} از ${toFa(total)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function captureReport() {
+  const card = document.getElementById('reportCard');
+  html2canvas(card, { scale: 2, backgroundColor: '#fffdf7' }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = `کارنامه_${studentName}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+}
+</script>
+</body>
+</html>
